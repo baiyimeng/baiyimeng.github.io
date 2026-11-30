@@ -223,7 +223,7 @@
 
     .timeline-item {
       display: grid;
-      grid-template-columns: 52px minmax(0, 1fr) max-content;
+      grid-template-columns: 170px 52px minmax(0, 1fr);
       align-items: center;
       gap: 16px;
       padding-bottom: 8px;
@@ -239,7 +239,6 @@
       color: var(--accent);
       font-weight: 650;
       white-space: nowrap;
-      text-align: right;
     }
 
     .item-title {
@@ -307,19 +306,21 @@
       }
 
       .timeline-item {
-        grid-template-columns: 44px minmax(0, 1fr);
-        gap: 2px 12px;
+        grid-template-columns: 78px 38px minmax(0, 1fr);
+        gap: 0 8px;
       }
 
       .timeline-item .time {
-        grid-column: 2;
-        text-align: left;
+        white-space: normal;
         font-size: 13px;
+      }
+
+      .date-part {
+        white-space: nowrap;
       }
 
       .timeline-logo {
         --logo-height: 36px;
-        grid-row: 1 / span 2;
       }
 
       .school-seal {
@@ -381,36 +382,36 @@
       <h2>Experience & Education</h2>
       <div class="timeline">
         <div class="timeline-item">
+          <div class="time"><span class="date-part">Sep. 2024</span> - <span class="date-part">Jun. 2026</span></div>
           <span class="timeline-logo brand-symbol tiktok"><img src="Homepage_files/tiktok-logo.png" alt="TikTok logo" width="640" height="187"></span>
           <div class="timeline-details">
             <span class="item-title">Research Intern, ByteDance</span>
             <span class="small">TikTok-Data-Rec Core. Mentor: <a href="https://scholar.google.com/citations?user=sT8uyoIAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener">Shaohui Ruan</a>.</span>
           </div>
-          <div class="time">Sep. 2024 - Jun. 2026</div>
         </div>
         <div class="timeline-item">
+          <div class="time"><span class="date-part">Dec. 2022</span> - <span class="date-part">Aug. 2024</span></div>
           <span class="timeline-logo brand-symbol kuaishou"><img src="Homepage_files/kuaishou-logo.png" alt="Kuaishou logo" width="2048" height="379"></span>
           <div class="timeline-details">
             <span class="item-title">Research Intern, Kuaishou</span>
             <span class="small">Recommendation &amp; Search. Mentor: <a href="https://scholar.google.com/citations?user=BhggrK4AAAAJ&hl=zh-CN&oi=sra" target="_blank" rel="noopener">Dr. Jing Lu</a>.</span>
           </div>
-          <div class="time">Dec. 2022 - Aug. 2024</div>
         </div>
         <div class="timeline-item">
+          <div class="time"><span class="date-part">Sep. 2022</span> - <span class="date-part">Jun. 2027</span></div>
           <img class="timeline-logo school-seal" src="Homepage_files/ustc-seal.svg" alt="USTC seal" width="454" height="454">
           <div class="timeline-details">
             <span class="item-title">Ph.D. Student, University of Science and Technology of China</span>
             <span class="small">Cyber Science and Technology, Hefei, China.</span>
           </div>
-          <div class="time">Sep. 2022 - Jun. 2027</div>
         </div>
         <div class="timeline-item">
+          <div class="time"><span class="date-part">Sep. 2018</span> - <span class="date-part">Jun. 2022</span></div>
           <img class="timeline-logo school-seal" src="Homepage_files/bjtu-seal.svg" alt="BJTU seal" width="337" height="328">
           <div class="timeline-details">
             <span class="item-title">B.S., Beijing Jiaotong University</span>
             <span class="small">Information and Computing Science, Beijing, China.</span>
           </div>
-          <div class="time">Sep. 2018 - Jun. 2022</div>
         </div>
       </div>
     </section>
