@@ -244,23 +244,37 @@
       font-weight: 700;
     }
 
-    .timeline-heading {
-      display: inline-flex;
+    .timeline-details {
+      display: grid;
+      grid-template-columns: minmax(0, max-content) auto;
+      grid-template-rows: auto auto;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 12px;
+      justify-content: start;
+      column-gap: 16px;
+      min-width: 0;
+    }
+
+    .timeline-details > .item-title {
+      grid-area: 1 / 1;
+      align-self: end;
+    }
+
+    .timeline-details > .small {
+      grid-area: 2 / 1;
+      align-self: start;
     }
 
     .timeline-logo {
+      grid-area: 1 / 2 / 3 / 3;
       display: block;
       width: auto;
-      height: 22px;
-      max-width: 100%;
+      height: 44px;
+      max-width: 200px;
       object-fit: contain;
     }
 
     .school-seal {
-      height: 30px;
+      max-width: 46px;
     }
 
     .small {
@@ -282,6 +296,19 @@
       .hero,
       section {
         padding: 16px;
+      }
+
+      .timeline-details {
+        column-gap: 10px;
+      }
+
+      .timeline-logo {
+        height: 38px;
+        max-width: clamp(72px, 25vw, 150px);
+      }
+
+      .school-seal {
+        max-width: 40px;
       }
 
       .portrait {
@@ -340,19 +367,19 @@
       <div class="timeline">
         <div class="timeline-item">
           <div class="time">Sep. 2024 - Jun. 2026</div>
-          <div><span class="timeline-heading"><span class="item-title">Research Intern, ByteDance</span><img class="timeline-logo" src="Homepage_files/tiktok-logo.png" alt="TikTok logo" width="640" height="187"></span><br><span class="small">TikTok-Data-Rec Core. Mentor: <a href="https://scholar.google.com/citations?user=sT8uyoIAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener">Shaohui Ruan</a>.</span></div>
+          <div class="timeline-details"><span class="item-title">Research Intern, ByteDance</span><span class="small">TikTok-Data-Rec Core. Mentor: <a href="https://scholar.google.com/citations?user=sT8uyoIAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener">Shaohui Ruan</a>.</span><img class="timeline-logo" src="Homepage_files/tiktok-logo.png" alt="TikTok logo" width="640" height="187"></div>
         </div>
         <div class="timeline-item">
           <div class="time">Dec. 2022 - Aug. 2024</div>
-          <div><span class="timeline-heading"><span class="item-title">Research Intern, Kuaishou</span><img class="timeline-logo" src="Homepage_files/kuaishou-logo.png" alt="Kuaishou logo" width="2048" height="379"></span><br><span class="small">Recommendation &amp; Search. Mentor: <a href="https://scholar.google.com/citations?user=BhggrK4AAAAJ&hl=zh-CN&oi=sra" target="_blank" rel="noopener">Dr. Jing Lu</a>.</span></div>
+          <div class="timeline-details"><span class="item-title">Research Intern, Kuaishou</span><span class="small">Recommendation &amp; Search. Mentor: <a href="https://scholar.google.com/citations?user=BhggrK4AAAAJ&hl=zh-CN&oi=sra" target="_blank" rel="noopener">Dr. Jing Lu</a>.</span><img class="timeline-logo" src="Homepage_files/kuaishou-logo.png" alt="Kuaishou logo" width="2048" height="379"></div>
         </div>
         <div class="timeline-item">
           <div class="time">Sep. 2022 - Jun. 2027</div>
-          <div><span class="timeline-heading"><span class="item-title">Ph.D. Student, University of Science and Technology of China</span><img class="timeline-logo school-seal" src="Homepage_files/ustc-seal.svg" alt="USTC seal" width="454" height="454"></span><br><span class="small">Cyber Science and Technology, Hefei, China.</span></div>
+          <div class="timeline-details"><span class="item-title">Ph.D. Student, University of Science and Technology of China</span><span class="small">Cyber Science and Technology, Hefei, China.</span><img class="timeline-logo school-seal" src="Homepage_files/ustc-seal.svg" alt="USTC seal" width="454" height="454"></div>
         </div>
         <div class="timeline-item">
           <div class="time">Sep. 2018 - Jun. 2022</div>
-          <div><span class="timeline-heading"><span class="item-title">B.S., Beijing Jiaotong University</span><img class="timeline-logo school-seal" src="Homepage_files/bjtu-seal.svg" alt="BJTU seal" width="337" height="328"></span><br><span class="small">Beijing, China.</span></div>
+          <div class="timeline-details"><span class="item-title">B.S., Beijing Jiaotong University</span><span class="small">Information and Computing Science, Beijing, China.</span><img class="timeline-logo school-seal" src="Homepage_files/bjtu-seal.svg" alt="BJTU seal" width="337" height="328"></div>
         </div>
       </div>
     </section>
