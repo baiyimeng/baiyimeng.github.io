@@ -223,7 +223,8 @@
 
     .timeline-item {
       display: grid;
-      grid-template-columns: 185px 1fr;
+      grid-template-columns: 124px minmax(0, 1fr) max-content;
+      align-items: center;
       gap: 16px;
       padding-bottom: 8px;
       border-bottom: 1px dashed var(--line);
@@ -238,6 +239,7 @@
       color: var(--accent);
       font-weight: 650;
       white-space: nowrap;
+      text-align: right;
     }
 
     .item-title {
@@ -246,30 +248,16 @@
 
     .timeline-details {
       display: grid;
-      grid-template-columns: minmax(0, max-content) auto;
-      grid-template-rows: auto auto;
-      align-items: center;
-      justify-content: start;
-      column-gap: 16px;
       min-width: 0;
-    }
-
-    .timeline-details > .item-title {
-      grid-area: 1 / 1;
-      align-self: end;
-    }
-
-    .timeline-details > .small {
-      grid-area: 2 / 1;
-      align-self: start;
+      overflow-wrap: anywhere;
     }
 
     .timeline-logo {
-      grid-area: 1 / 2 / 3 / 3;
       display: block;
+      justify-self: center;
       width: auto;
       height: 44px;
-      max-width: 200px;
+      max-width: 100%;
       object-fit: contain;
     }
 
@@ -288,8 +276,7 @@
       }
 
       .hero,
-      .news-list li,
-      .timeline-item {
+      .news-list li {
         grid-template-columns: 1fr;
       }
 
@@ -298,17 +285,24 @@
         padding: 16px;
       }
 
-      .timeline-details {
-        column-gap: 10px;
+      .timeline-item {
+        grid-template-columns: clamp(64px, 20vw, 100px) minmax(0, 1fr);
+        gap: 2px 12px;
+      }
+
+      .timeline-item .time {
+        grid-column: 2;
+        text-align: left;
+        font-size: 13px;
       }
 
       .timeline-logo {
-        height: 38px;
-        max-width: clamp(72px, 25vw, 150px);
+        grid-row: 1 / span 2;
+        height: 36px;
       }
 
       .school-seal {
-        max-width: 40px;
+        max-width: 38px;
       }
 
       .portrait {
@@ -366,20 +360,36 @@
       <h2>Experience & Education</h2>
       <div class="timeline">
         <div class="timeline-item">
+          <img class="timeline-logo" src="Homepage_files/tiktok-logo.png" alt="TikTok logo" width="640" height="187">
+          <div class="timeline-details">
+            <span class="item-title">Research Intern, ByteDance</span>
+            <span class="small">TikTok-Data-Rec Core. Mentor: <a href="https://scholar.google.com/citations?user=sT8uyoIAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener">Shaohui Ruan</a>.</span>
+          </div>
           <div class="time">Sep. 2024 - Jun. 2026</div>
-          <div class="timeline-details"><span class="item-title">Research Intern, ByteDance</span><span class="small">TikTok-Data-Rec Core. Mentor: <a href="https://scholar.google.com/citations?user=sT8uyoIAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener">Shaohui Ruan</a>.</span><img class="timeline-logo" src="Homepage_files/tiktok-logo.png" alt="TikTok logo" width="640" height="187"></div>
         </div>
         <div class="timeline-item">
+          <img class="timeline-logo" src="Homepage_files/kuaishou-logo.png" alt="Kuaishou logo" width="2048" height="379">
+          <div class="timeline-details">
+            <span class="item-title">Research Intern, Kuaishou</span>
+            <span class="small">Recommendation &amp; Search. Mentor: <a href="https://scholar.google.com/citations?user=BhggrK4AAAAJ&hl=zh-CN&oi=sra" target="_blank" rel="noopener">Dr. Jing Lu</a>.</span>
+          </div>
           <div class="time">Dec. 2022 - Aug. 2024</div>
-          <div class="timeline-details"><span class="item-title">Research Intern, Kuaishou</span><span class="small">Recommendation &amp; Search. Mentor: <a href="https://scholar.google.com/citations?user=BhggrK4AAAAJ&hl=zh-CN&oi=sra" target="_blank" rel="noopener">Dr. Jing Lu</a>.</span><img class="timeline-logo" src="Homepage_files/kuaishou-logo.png" alt="Kuaishou logo" width="2048" height="379"></div>
         </div>
         <div class="timeline-item">
+          <img class="timeline-logo school-seal" src="Homepage_files/ustc-seal.svg" alt="USTC seal" width="454" height="454">
+          <div class="timeline-details">
+            <span class="item-title">Ph.D. Student, University of Science and Technology of China</span>
+            <span class="small">Cyber Science and Technology, Hefei, China.</span>
+          </div>
           <div class="time">Sep. 2022 - Jun. 2027</div>
-          <div class="timeline-details"><span class="item-title">Ph.D. Student, University of Science and Technology of China</span><span class="small">Cyber Science and Technology, Hefei, China.</span><img class="timeline-logo school-seal" src="Homepage_files/ustc-seal.svg" alt="USTC seal" width="454" height="454"></div>
         </div>
         <div class="timeline-item">
+          <img class="timeline-logo school-seal" src="Homepage_files/bjtu-seal.svg" alt="BJTU seal" width="337" height="328">
+          <div class="timeline-details">
+            <span class="item-title">B.S., Beijing Jiaotong University</span>
+            <span class="small">Information and Computing Science, Beijing, China.</span>
+          </div>
           <div class="time">Sep. 2018 - Jun. 2022</div>
-          <div class="timeline-details"><span class="item-title">B.S., Beijing Jiaotong University</span><span class="small">Information and Computing Science, Beijing, China.</span><img class="timeline-logo school-seal" src="Homepage_files/bjtu-seal.svg" alt="BJTU seal" width="337" height="328"></div>
         </div>
       </div>
     </section>
