@@ -223,7 +223,7 @@
 
     .timeline-item {
       display: grid;
-      grid-template-columns: 124px minmax(0, 1fr) max-content;
+      grid-template-columns: 52px minmax(0, 1fr) max-content;
       align-items: center;
       gap: 16px;
       padding-bottom: 8px;
@@ -253,12 +253,33 @@
     }
 
     .timeline-logo {
+      --logo-height: 44px;
       display: block;
       justify-self: center;
       width: auto;
-      height: 44px;
+      height: var(--logo-height);
       max-width: 100%;
       object-fit: contain;
+    }
+
+    .brand-symbol {
+      width: calc(var(--logo-height) * var(--mark-ratio));
+      overflow: hidden;
+    }
+
+    .brand-symbol img {
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: none;
+    }
+
+    .brand-symbol.tiktok {
+      --mark-ratio: 0.90;
+    }
+
+    .brand-symbol.kuaishou {
+      --mark-ratio: 0.89;
     }
 
     .school-seal {
@@ -286,7 +307,7 @@
       }
 
       .timeline-item {
-        grid-template-columns: clamp(64px, 20vw, 100px) minmax(0, 1fr);
+        grid-template-columns: 44px minmax(0, 1fr);
         gap: 2px 12px;
       }
 
@@ -297,8 +318,8 @@
       }
 
       .timeline-logo {
+        --logo-height: 36px;
         grid-row: 1 / span 2;
-        height: 36px;
       }
 
       .school-seal {
@@ -360,7 +381,7 @@
       <h2>Experience & Education</h2>
       <div class="timeline">
         <div class="timeline-item">
-          <img class="timeline-logo" src="Homepage_files/tiktok-logo.png" alt="TikTok logo" width="640" height="187">
+          <span class="timeline-logo brand-symbol tiktok"><img src="Homepage_files/tiktok-logo.png" alt="TikTok logo" width="640" height="187"></span>
           <div class="timeline-details">
             <span class="item-title">Research Intern, ByteDance</span>
             <span class="small">TikTok-Data-Rec Core. Mentor: <a href="https://scholar.google.com/citations?user=sT8uyoIAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener">Shaohui Ruan</a>.</span>
@@ -368,7 +389,7 @@
           <div class="time">Sep. 2024 - Jun. 2026</div>
         </div>
         <div class="timeline-item">
-          <img class="timeline-logo" src="Homepage_files/kuaishou-logo.png" alt="Kuaishou logo" width="2048" height="379">
+          <span class="timeline-logo brand-symbol kuaishou"><img src="Homepage_files/kuaishou-logo.png" alt="Kuaishou logo" width="2048" height="379"></span>
           <div class="timeline-details">
             <span class="item-title">Research Intern, Kuaishou</span>
             <span class="small">Recommendation &amp; Search. Mentor: <a href="https://scholar.google.com/citations?user=BhggrK4AAAAJ&hl=zh-CN&oi=sra" target="_blank" rel="noopener">Dr. Jing Lu</a>.</span>
