@@ -15,381 +15,279 @@
   <meta property="og:description" content="Final-year Ph.D. student at Lab for Data Science, USTC. Research in generative recommendation, LLM personalization, and multi-agent systems.">
   <meta property="og:image" content="https://baiyimeng.github.io/Homepage_files/baiyimeng_2024.jpg">
 
-  <meta name="theme-color" content="#0b0718">
+  <meta name="theme-color" content="#0c0e1a">
 
   <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23110c24' stroke='%23df82f7' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23f8f7fc'%3EYB%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23110c24' stroke='%23cdc2ea' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23f8f7fc'%3EYB%3C/text%3E%3C/svg%3E">
 
   <style>
     :root {
-      --bg: #0b0718;
-      --paper: rgba(14, 10, 28, 0.52);
-      --paper-alt: rgba(24, 17, 46, 0.42);
-      --ink: #ece9f8;
-      --ink-strong: #ffffff;
-      --muted: #c2bbd9;
-      --line: rgba(210, 182, 255, 0.26);
-      --line-strong: rgba(226, 198, 255, 0.46);
-      --link: #a5c8ff;
-      --link-hover: #e2c6ff;
-      --link-bg: rgba(165, 200, 255, 0.15);
-      --soft: rgba(48, 33, 86, 0.48);
-      --accent: #df82f7;
-      --accent-soft: rgba(223, 130, 247, 0.16);
-      --shadow:
-        0 10px 32px rgba(4, 2, 14, 0.46),
-        0 0 18px rgba(196, 132, 252, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      --shadow-hover:
-        0 12px 36px rgba(4, 2, 14, 0.50),
-        0 0 26px rgba(217, 130, 245, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
       color-scheme: dark;
+      --sky: #0c0e1a;
+      --panel: rgba(13, 15, 29, .83);
+      --ink: #e2e5f1;
+      --heading: #faf9ff;
+      --muted: #b7bbcf;
+      --accent: #cdc2ea;
+      --link: #afcffc;
+      --line: rgba(208, 213, 245, .15);
+      --serif: Georgia, "Times New Roman", "Songti SC", serif;
+      --gutter: clamp(22px, 4vw, 40px);
+      --wallpaper: url("https://cdn.esawebb.org/archives/images/wallpaper_fhd/FS-Tau.jpg");
     }
 
-    ::selection {
-      background: rgba(223, 130, 247, 0.34);
-      color: #ffffff;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background-color: #0b0718;
+      background: var(--sky);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
+      font: 15.5px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Fixed cosmic wallpaper layer (smooth on desktop and iOS Safari) */
+    /* Keep the photograph fixed independently of the document on mobile. */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
-      pointer-events: none;
-      background-color: #0b0718;
-      background-image:
-        linear-gradient(rgba(8, 5, 18, 0.14), rgba(8, 5, 18, 0.22)),
-        url("https://cdn.esawebb.org/archives/images/wallpaper_uhd/FS-Tau.jpg");
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
+      background: linear-gradient(rgba(9, 11, 25, .34), rgba(9, 11, 25, .48)),
+                  var(--wallpaper) center / cover no-repeat;
     }
+
+    @media (min-width: 1921px) {
+      :root { --wallpaper: url("https://cdn.esawebb.org/archives/images/wallpaper_qhd/FS-Tau.jpg"); }
+    }
+
+    @media (orientation: portrait) {
+      :root { --wallpaper: url("https://cdn.esawebb.org/archives/images/wallpaper_mobile_fhd/FS-Tau.jpg"); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    ::selection { background: #594b82; color: white; }
 
     a {
       color: var(--link);
       text-decoration: none;
-      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      text-underline-offset: .22em;
     }
 
-    a:hover {
-      color: var(--link-hover);
+    a:hover, .copy-email:hover {
+      color: var(--heading);
       text-decoration: underline;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
     .page {
-      position: relative;
-      z-index: 1;
-      max-width: 980px;
+      max-width: 1016px;
       margin: 0 auto;
-      padding: 24px 22px 48px;
+      padding: 40px 28px 48px;
     }
 
-    /* Ambient cosmic canvas */
-    #cosmic-fx {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
+    .hero, .content {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 14px 44px rgba(3, 4, 12, .24);
     }
 
-    @keyframes cardRise {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Hero */
+    /* Profile */
     .hero {
-      position: relative;
-      overflow: hidden;
       display: grid;
-      grid-template-columns: 152px minmax(0, 1fr);
-      gap: 24px;
+      grid-template-columns: 172px minmax(0, 1fr);
+      column-gap: 36px;
+      padding: 36px var(--gutter);
       align-items: center;
-      padding: 24px;
-      background: var(--paper);
-      backdrop-filter: blur(10px) saturate(125%);
-      -webkit-backdrop-filter: blur(10px) saturate(125%);
-      border: 1px solid rgba(222, 188, 255, 0.34);
-      border-top: 3px solid var(--accent);
-      border-radius: 10px;
-      box-shadow:
-        0 12px 36px rgba(4, 2, 14, 0.48),
-        0 0 24px rgba(217, 130, 245, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-      animation: cardRise 0.55s ease-out both;
-    }
-
-    .hero::before,
-    section::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      background: radial-gradient(
-        420px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(223, 130, 247, 0.13),
-        rgba(165, 200, 255, 0.05) 38%,
-        transparent 68%
-      );
-      z-index: 0;
-    }
-
-    .hero:hover::before,
-    section:hover::before {
-      opacity: 1;
-    }
-
-    .hero > *,
-    section > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero:hover {
-      border-color: rgba(232, 198, 255, 0.50);
-      box-shadow: var(--shadow-hover);
+      background: linear-gradient(110deg, rgba(19, 19, 36, .52), rgba(13, 15, 30, .77));
     }
 
     .portrait {
-      width: 144px;
-      height: 178px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid rgba(226, 198, 255, 0.40);
-      box-shadow: 0 0 18px rgba(196, 132, 252, 0.24);
+      grid-row: span 2;
       display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, .2);
     }
 
-    h1, h2 {
-      font-family: Georgia, "Times New Roman", "Songti SC", serif;
-      color: var(--ink-strong);
-      text-shadow: 0 0 18px rgba(216, 180, 254, 0.24);
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--heading);
     }
 
     h1 {
-      margin: 0 0 4px;
-      font-size: 32px;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 18px;
+      font-size: 44px;
+      letter-spacing: -.025em;
+    }
+
+    h1 span {
+      color: var(--accent);
+      font: 400 22px/1.4 "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+      letter-spacing: .14em;
     }
 
     .subtitle {
-      margin: 0 0 10px;
+      margin: 5px 0 0;
       color: var(--muted);
-      font-size: 15.5px;
+      text-wrap: pretty;
     }
 
     .bio {
-      max-width: 740px;
-      margin: 8px 0 0;
+      margin: 15px 0;
+      text-wrap: pretty;
     }
 
-    .meta-row {
+    .bio strong {
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    .bio a, .small a, .news-list a { white-space: nowrap; }
+
+    @media (min-width: 980px) {
+      .research { display: block; }
+    }
+
+    .emails, .profile-links {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 6px 14px;
-      margin-top: 11px;
-      font-size: 14px;
-      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 4px 22px;
     }
 
     .copy-email {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 1px 6px;
-      background: transparent;
-      border: 1px dashed transparent;
-      border-radius: 3px;
-      color: var(--ink);
+      gap: 7px;
+      padding: 2px 0;
+      background: none;
+      border: 0;
+      color: var(--muted);
       font: inherit;
+      font-size: 14px;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      text-underline-offset: .22em;
     }
 
-    .copy-email:hover {
-      background: var(--soft);
-      border-color: var(--line-strong);
+    .copy-email svg {
+      flex: none;
+      width: 14px;
+      height: 14px;
     }
 
     .copy-hint {
-      font-size: 12px;
-      color: var(--link);
-      font-weight: 600;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      width: max-content;
+      max-width: 95vw;
+      overflow-wrap: anywhere;
+      border-radius: 8px;
+      background: var(--heading);
+      color: var(--sky);
+      box-shadow: 0 4px 16px #0004;
+      font-size: 14px;
+      user-select: all;
     }
+
+    .copy-hint:empty { display: none; }
 
     .profile-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .profile-link {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      background: var(--paper-alt);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      font-size: 13.5px;
+      margin-top: 10px;
+      font-size: 14px;
       font-weight: 600;
-      color: var(--link);
     }
 
-    .profile-link:hover {
-      background: var(--link-bg);
-      border-color: rgba(196, 181, 253, 0.65);
-      box-shadow: 0 0 12px rgba(165, 200, 255, 0.28);
-      text-decoration: none;
-    }
+    .profile-links a { padding: 3px 0; }
+    .jump { margin-left: auto; color: var(--accent); }
 
     /* Sections */
-    section {
-      position: relative;
-      overflow: hidden;
-      margin-top: 18px;
-      padding: 20px 24px;
-      background: var(--paper);
-      backdrop-filter: blur(10px) saturate(125%);
-      -webkit-backdrop-filter: blur(10px) saturate(125%);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 62px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-      animation: cardRise 0.55s ease-out both;
+    .content {
+      margin-top: 24px;
+      padding: 34px var(--gutter) 40px;
     }
 
-    section:nth-of-type(1) { animation-delay: 0.06s; }
-    section:nth-of-type(2) { animation-delay: 0.12s; }
-    section:nth-of-type(3) { animation-delay: 0.18s; }
-    section:nth-of-type(4) { animation-delay: 0.24s; }
-    section:nth-of-type(5) { animation-delay: 0.30s; }
+    section, .paper { scroll-margin-top: 28px; }
+    section + section { margin-top: 42px; }
+    .section-head { margin-bottom: 20px; }
 
-    section:hover {
-      border-color: rgba(226, 194, 255, 0.44);
-      box-shadow: var(--shadow-hover);
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 27px;
+      letter-spacing: -.015em;
+      text-wrap: balance;
     }
 
-    .section-head {
-      margin-bottom: 14px;
-      padding-bottom: 7px;
-      border-bottom: 1.5px solid rgba(223, 130, 247, 0.65);
-      box-shadow: 0 4px 12px -6px rgba(223, 130, 247, 0.48);
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
     }
 
-    .section-head h2 {
-      margin: 0;
-      padding: 0;
-      border: 0;
-      font-size: 20px;
-      line-height: 1.25;
-    }
-
-    h3 {
-      margin: 0 0 8px;
-      color: var(--ink-strong);
-      font-size: 15.5px;
-      font-weight: 700;
-    }
-
-    /* News */
-    .news-list {
+    .news-list, .service-list {
       display: grid;
-      gap: 7px;
+      gap: 10px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
-    .news-list li {
+    .news-list li, .service-list li, .timeline-item {
       display: grid;
-      grid-template-columns: 106px minmax(0, 1fr);
-      gap: 12px;
-      padding-bottom: 7px;
-      border-bottom: 1px dashed var(--line);
+      grid-template-columns: 112px minmax(0, 1fr);
+      column-gap: 18px;
+      align-items: baseline;
     }
 
-    .news-list li:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .date {
+    .date, .time {
       color: var(--accent);
-      font-weight: 600;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Timeline */
-    .timeline {
-      --timeline-logo-size: 36px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 168px var(--timeline-logo-size) minmax(0, 1fr);
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--line);
-    }
-
-    .timeline-item.timeline-group-end {
-      border-bottom: 2px solid var(--line-strong);
-      padding-bottom: 14px;
-      margin-bottom: 4px;
-    }
-
-    .timeline-item:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .time {
-      color: var(--accent);
-      font-weight: 600;
-      white-space: nowrap;
       font-size: 14px;
       font-variant-numeric: tabular-nums;
     }
+
+    /* Experience and education */
+    .timeline {
+      --timeline-logo-size: 32px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      align-items: center;
+      grid-template-columns: 164px var(--timeline-logo-size) minmax(0, 1fr);
+    }
+
+    .timeline-group-end {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .date-part { white-space: nowrap; }
 
     .logo-box {
       display: grid;
@@ -398,7 +296,7 @@
       height: var(--timeline-logo-size);
     }
 
-    /* Show the symbol at the left of each original brand image. */
+    /* Only display the symbol on the left of each original wordmark. */
     .logo-symbol {
       width: calc(var(--timeline-logo-size) * var(--symbol-width, 1));
       height: var(--timeline-logo-size);
@@ -415,322 +313,234 @@
       max-width: 100%;
       object-fit: contain;
       filter: brightness(0) invert(1);
-      transform: scale(1.22);
-    }
-
-    .item-title {
-      font-weight: 700;
-      color: var(--ink-strong);
+      transform: scale(1.18);
     }
 
     .timeline-details {
       display: grid;
       gap: 2px;
-      min-width: 0;
       overflow-wrap: anywhere;
     }
 
-    .small {
-      color: var(--muted);
+    .item-title, .service-label, .authors strong, .venue-name {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    .small, .authors, .venue-row {
       font-size: 14px;
+      color: var(--muted);
     }
 
     /* Publications */
     .year-block {
-      margin-top: 14px;
-      padding: 13px 16px 11px;
-      background: var(--paper-alt);
-      border: 1px solid rgba(206, 182, 255, 0.22);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    .year-block:first-of-type {
-      margin-top: 0;
-    }
-
-    .paper-list {
       display: grid;
-      gap: 0;
+      grid-template-columns: 80px minmax(0, 1fr);
     }
 
-    .paper {
-      padding: 10px 8px 11px;
-      border-bottom: 1px solid var(--line);
-      border-radius: 5px;
-      scroll-margin-top: 24px;
-      transition: background-color 0.2s ease;
+    .year-block + .year-block {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
     }
 
-    .paper:hover {
-      background: rgba(223, 130, 247, 0.06);
+    h3 {
+      font-size: 21px;
+      color: var(--accent);
+      font-variant-numeric: lining-nums;
     }
+
+    .paper + .paper { margin-top: 26px; }
 
     .paper:target {
-      background: var(--accent-soft);
-    }
-
-    .paper:last-child {
-      border-bottom: 0;
-      padding-bottom: 2px;
+      outline: 8px solid rgba(194, 185, 255, .10);
+      background: rgba(194, 185, 255, .10);
+      border-radius: 3px;
     }
 
     .paper-title {
       margin: 0;
-      font-weight: 700;
-      color: var(--ink-strong);
+      font-weight: 600;
+      color: var(--heading);
+      font-size: 16.5px;
       line-height: 1.45;
+      text-wrap: pretty;
     }
 
-    .authors {
-      margin: 3px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .authors { margin: 4px 0 0; }
 
-    .authors strong {
-      color: var(--ink-strong);
-      font-weight: 600;
-    }
-
-    .venue-row {
+    .venue-row, .paper-links {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 10px;
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 13.5px;
+      align-items: baseline;
+      gap: 4px 16px;
     }
 
-    .venue-name {
-      color: var(--ink-strong);
-      font-weight: 700;
-    }
+    .venue-row { margin-top: 4px; }
+    .paper-links { font-weight: 600; }
+    .paper-links a { min-height: 24px; }
 
-    .paper-links {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .service-list li { grid-template-columns: 175px minmax(0, 1fr); text-wrap: pretty; }
 
-    .paper-links a {
-      display: inline-flex;
-      align-items: center;
-      padding: 1px 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--link);
-      background: var(--paper);
-      border: 1px solid color-mix(in srgb, var(--link) 35%, var(--line));
-      border-radius: 3px;
-    }
-
-    .paper-links a:hover {
-      background: var(--link-bg);
-      border-color: rgba(196, 181, 253, 0.65);
-      box-shadow: 0 0 10px rgba(165, 200, 255, 0.26);
-      text-decoration: none;
-    }
-
-    /* Services */
-    .service-list {
-      display: grid;
-      gap: 8px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .service-list li {
-      display: grid;
-      grid-template-columns: 165px minmax(0, 1fr);
-      gap: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--line);
-    }
-
-    .service-list li:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .service-label {
-      font-weight: 700;
-      color: var(--ink-strong);
-    }
-
-    /* Footer */
     footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 22px;
-      padding: 0 4px;
-      color: rgba(241, 245, 249, 0.88);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 14px;
+      align-items: baseline;
+      margin: 24px var(--gutter) 0;
+      color: var(--ink);
+      text-shadow: 0 1px 4px #000;
       font-size: 13px;
     }
 
-    footer a {
-      color: #e9d5ff;
+    footer > span + span { grid-column: 1 / -1; }
+    footer time::before { content: " · "; }
+    footer a[href="#top"] { grid-area: 1 / 2; }
+
+    @media screen and (max-width: 880px) {
+      .hero { grid-template-columns: 142px minmax(0, 1fr); column-gap: 26px; }
+      .profile-links, .emails { column-gap: 16px; }
+      .timeline-item { column-gap: 12px; }
+      h1 { font-size: 39px; }
     }
 
-    /* Mobile */
-    @media (max-width: 760px) {
-      .page {
-        padding: 14px 12px 36px;
-      }
-
+    @media screen and (max-width: 760px) {
+      .page { padding: 20px 16px 36px; }
       .hero {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 18px 16px;
+        grid-template-columns: 100px minmax(0, 1fr);
+        column-gap: 22px;
+        padding-block: 24px;
       }
-
-      .portrait {
-        width: 112px;
-        height: 138px;
-      }
-
-      h1 {
-        font-size: 27px;
-      }
-
-      section {
-        padding: 16px;
-      }
-
-      .news-list li,
-      .service-list li {
-        grid-template-columns: 1fr;
-        gap: 2px;
-      }
-
-      .timeline {
-        --timeline-logo-size: 30px;
-      }
-
+      .portrait { grid-row: auto; }
+      .intro { grid-column: 1 / -1; }
+      .bio { margin: 18px 0 12px; }
+      .content { margin-top: 16px; padding-block: 26px; }
+      section + section { margin-top: 34px; }
+      h2 { font-size: 24px; gap: 16px; }
+      .year-block { display: block; }
+      h3 { margin-bottom: 16px; }
+      .timeline { --timeline-logo-size: 30px; }
       .timeline-item {
-        grid-template-columns: 78px var(--timeline-logo-size) minmax(0, 1fr);
-        align-items: start;
-        gap: 0 8px;
+        grid-template-columns: var(--timeline-logo-size) minmax(0, 1fr);
+        gap: 2px 14px;
       }
-
-      .timeline-item .time {
-        white-space: normal;
-        font-size: 12.5px;
-      }
-
-      .date-part {
-        white-space: nowrap;
-      }
+      .logo-box { grid-area: 1 / 1 / 3; align-self: start; margin-top: 4px; }
+      .time { grid-column: 2; font-size: 13px; }
+      .paper-links a { padding-block: 3px; }
+      .service-list li { grid-template-columns: 150px minmax(0, 1fr); }
     }
 
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      .hero,
-      section {
-        animation: none;
+    @media screen and (max-width: 540px) {
+      :root { --gutter: clamp(16px, 5vw, 22px); }
+      body { font-size: 15px; }
+      .page { padding: 14px 12px 32px; }
+      .hero {
+        grid-template-columns: 24% minmax(0, 1fr);
+        column-gap: 16px;
       }
-
-      #cosmic-fx {
-        display: none;
-      }
+      h1 { font-size: clamp(26px, 8vw, 36px); gap: 0 10px; }
+      h1 span { font-size: clamp(15px, 4.3vw, 17px); }
+      .subtitle { font-size: 14px; line-height: 1.45; }
+      .emails { flex-direction: column; align-items: flex-start; }
+      .profile-links { font-size: clamp(12px, 3.6vw, 14px); justify-content: space-between; gap: 4px; }
+      .profile-link span { display: none; }
+      .jump { margin: 0; }
+      .news-list, .service-list { gap: 16px; }
+      .news-list li, .service-list li { grid-template-columns: 1fr; gap: 2px; }
+      .news-list li { text-wrap: pretty; }
+      .section-head { margin-bottom: 16px; }
+      .paper-title { font-size: 16px; }
+      .paper + .paper { margin-top: 22px; }
+      .venue-row { row-gap: 2px; }
+      footer { margin: 20px 4px 0; font-size: 12px; }
+      footer time { display: block; }
+      footer time::before { content: none; }
     }
 
-    /* Print */
+    @media screen and (max-width: 360px) {
+      .jump span { display: none; }
+    }
+
     @media print {
-      #cosmic-fx,
-      body::before {
-        display: none !important;
-      }
-
       :root {
+        color-scheme: light;
         --ink: #000;
-        --ink-strong: #000;
-        --muted: #444;
-        --link: #0b5d56;
+        --heading: #000;
+        --muted: #333;
+        --link: #154663;
+        --accent: #333;
         --line: #ccc;
-        --soft: #f5f5f5;
       }
 
-      body {
-        background: #fff;
-        background-image: none;
-        color: #000;
-        font-size: 12px;
-      }
-
-      .copy-hint,
-      footer a {
-        display: none !important;
-      }
-
-      .page {
-        max-width: 100%;
+      body { background: white; font-size: 12px; }
+      body::before, .copy-hint, .copy-email svg, .jump, footer { display: none; }
+      .page, .hero, .content {
+        max-width: none;
         padding: 0;
-      }
-
-      .school-seal {
-        filter: brightness(0);
-      }
-
-      .hero,
-      section,
-      .year-block {
-        background: #fff;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
+        margin: 0;
+        background: none;
         box-shadow: none;
-        border-color: #ccc;
-        break-inside: avoid;
+        border: 0;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
       }
+      .hero { grid-template-columns: 108px 1fr; column-gap: 20px; }
+      .school-seal { filter: brightness(0); }
+      .year-block { display: block; }
+      .paper, .timeline-item, .hero { break-inside: avoid; }
+      .section-head, h3 { break-after: avoid; margin-bottom: 10px; }
+      section, section + section { margin-top: 22px; }
+      .paper + .paper, .year-block + .year-block { margin-top: 14px; }
+      .paper-title { font-size: 14px; }
+      .small, .authors, .venue-row { font-size: 12px; }
     }
   </style>
 </head>
-<body id="top">
-  <canvas id="cosmic-fx" aria-hidden="true"></canvas>
-  <main class="page">
-    <header class="hero">
-      <!-- Note: Image URLs point to baiyimeng.github.io for local Desktop preview; switch to relative "Homepage_files/..." when deploying -->
-      <img class="portrait" src="https://baiyimeng.github.io/Homepage_files/baiyimeng_2024.jpg" alt="Yimeng Bai">
-      <div>
-        <h1>Yimeng Bai</h1>
-        <p class="subtitle">Ph.D. Student, Lab for Data Science, University of Science and Technology of China</p>
-        <p class="bio">
-          I am a final-year Ph.D. student at <a href="http://data-science.ustc.edu.cn/" target="_blank" rel="noopener">Lab for Data Science, USTC</a>,
-          advised by <a href="https://fulifeng.github.io/" target="_blank" rel="noopener">Prof. Fuli Feng</a> and mentored by
-          <a href="https://zyang1580.github.io/" target="_blank" rel="noopener">Dr. Yang Zhang</a>. My research focuses on generative recommendation,
-          LLM personalization, and multi-agent systems.
-        </p>
+<body id="top" class="page">
+  <header class="hero">
+    <img class="portrait" src="Homepage_files/baiyimeng_2024.jpg" alt="Yimeng Bai" width="172" height="215">
+    <div class="identity">
+      <h1>Yimeng Bai <span lang="zh-Hans">白移梦</span></h1>
+      <p class="subtitle">Final-year Ph.D. student at the <a href="http://data-science.ustc.edu.cn/" target="_blank" rel="noopener">Lab for Data Science, USTC</a></p>
+    </div>
+    <div class="intro">
+      <p class="bio">
+        <span class="research">I study <strong>generative recommendation</strong>, <strong>LLM personalization</strong>, and <strong>multi-agent systems</strong>.</span>
+        My advisor is <a href="https://fulifeng.github.io/" target="_blank" rel="noopener">Prof. Fuli Feng</a> and my mentor is
+        <a href="https://zyang1580.github.io/" target="_blank" rel="noopener">Dr. Yang Zhang</a>.
+      </p>
 
-        <div class="meta-row">
-          <span>Email:</span>
-          <button class="copy-email" type="button" data-email="baiyimeng77@gmail.com" title="Click to copy email">
-            baiyimeng77 [AT] gmail.com
-          </button>
-          <span>/</span>
-          <button class="copy-email" type="button" data-email="baiyimeng@mail.ustc.edu.cn" title="Click to copy email">
-            baiyimeng [AT] mail.ustc.edu.cn
-          </button>
-          <span class="copy-hint" id="copyHint" aria-live="polite"></span>
-        </div>
-
-        <div class="profile-links">
-          <a class="profile-link" href="https://github.com/baiyimeng" target="_blank" rel="noopener">GitHub</a>
-          <a class="profile-link" href="https://scholar.google.com/citations?user=pKflCMAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
-          <a class="profile-link" href="https://dblp.org/pid/255/1013" target="_blank" rel="noopener">DBLP</a>
-          <a class="profile-link" href="https://orcid.org/0009-0008-8874-9409" target="_blank" rel="noopener">ORCID</a>
-          <!-- Uncomment when CV PDF is ready:
-          <a class="profile-link" href="Homepage_files/CV_Yimeng_Bai.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-          -->
-        </div>
+      <div class="emails">
+        <button class="copy-email" type="button" data-email="baiyimeng77@gmail.com" title="Copy email address" aria-label="Copy email address baiyimeng77@gmail.com">
+          baiyimeng77 [AT] gmail.com
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="8" y="8" width="13" height="13" rx="2"/>
+            <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+          </svg>
+        </button>
+        <button class="copy-email" type="button" data-email="baiyimeng@mail.ustc.edu.cn" title="Copy email address" aria-label="Copy email address baiyimeng@mail.ustc.edu.cn">
+          baiyimeng [AT] mail.ustc.edu.cn
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="8" y="8" width="13" height="13" rx="2"/>
+            <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+          </svg>
+        </button>
       </div>
-    </header>
+
+      <nav class="profile-links" aria-label="Profile and research">
+        <a class="profile-link" href="https://github.com/baiyimeng" target="_blank" rel="noopener">GitHub</a>
+        <a class="profile-link" href="https://scholar.google.com/citations?user=pKflCMAAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><span>Google </span>Scholar</a>
+        <a class="profile-link" href="https://dblp.org/pid/255/1013" target="_blank" rel="noopener">DBLP</a>
+        <a class="profile-link" href="https://orcid.org/0009-0008-8874-9409" target="_blank" rel="noopener">ORCID</a>
+        <!-- Uncomment when CV PDF is ready:
+        <a class="profile-link" href="Homepage_files/CV_Yimeng_Bai.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        -->
+        <a class="jump" href="#publications">Publications<span aria-hidden="true"> ↓</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content">
 
     <section id="news">
       <div class="section-head">
@@ -739,15 +549,15 @@
       <ul class="news-list">
         <li>
           <span class="date">8 Aug 2026</span>
-          <span>One paper (<a href="#paper-merge">MERGE</a>) is accepted by <a href="https://cikm2026.diag.uniroma1.it/" target="_blank" rel="noopener">CIKM 2026</a> on item indexing.</span>
+          <span><a href="#paper-merge">MERGE</a>, our paper on item indexing, was accepted at <a href="https://cikm2026.diag.uniroma1.it/" target="_blank" rel="noopener">CIKM 2026</a>.</span>
         </li>
         <li>
           <span class="date">16 May 2026</span>
-          <span>One paper (<a href="#paper-inturec">IntuRec</a>) is accepted by <a href="https://kdd2026.kdd.org/" target="_blank" rel="noopener">KDD 2026</a> on latent reasoning.</span>
+          <span><a href="#paper-inturec">IntuRec</a>, our paper on latent reasoning, was accepted at <a href="https://kdd2026.kdd.org/" target="_blank" rel="noopener">KDD 2026</a>.</span>
         </li>
         <li>
           <span class="date">3 Apr 2026</span>
-          <span>One paper (<a href="#paper-bloger">BLOGER</a>) is accepted by <a href="https://sigir2026.org/en-AU/" target="_blank" rel="noopener">SIGIR 2026</a> on item tokenization.</span>
+          <span><a href="#paper-bloger">BLOGER</a>, our paper on item tokenization, was accepted at <a href="https://sigir2026.org/en-AU/" target="_blank" rel="noopener">SIGIR 2026</a>.</span>
         </li>
       </ul>
     </section>
@@ -761,7 +571,7 @@
           <div class="time">Present</div>
           <div class="logo-box">
             <span class="logo-symbol">
-              <img class="timeline-logo" src="https://baiyimeng.github.io/Homepage_files/qwen-logo.svg?v=2" alt="Qwen logo" width="91" height="26" loading="lazy">
+              <img class="timeline-logo" src="Homepage_files/qwen-logo.svg?v=2" alt="Qwen logo" width="91" height="26" loading="lazy">
             </span>
           </div>
           <div class="timeline-details">
@@ -773,7 +583,7 @@
           <div class="time"><span class="date-part">Sep. 2024</span> – <span class="date-part">Jun. 2026</span></div>
           <div class="logo-box">
             <span class="logo-symbol" style="--symbol-width: 166 / 187">
-              <img class="timeline-logo" src="https://baiyimeng.github.io/Homepage_files/tiktok-logo.png" alt="TikTok logo" width="640" height="187" loading="lazy">
+              <img class="timeline-logo" src="Homepage_files/tiktok-logo.png" alt="TikTok logo" width="640" height="187" loading="lazy">
             </span>
           </div>
           <div class="timeline-details">
@@ -785,7 +595,7 @@
           <div class="time"><span class="date-part">Dec. 2022</span> – <span class="date-part">Aug. 2024</span></div>
           <div class="logo-box">
             <span class="logo-symbol" style="--symbol-width: 332 / 379">
-              <img class="timeline-logo" src="https://baiyimeng.github.io/Homepage_files/kuaishou-logo.png" alt="Kuaishou logo" width="2048" height="379" loading="lazy">
+              <img class="timeline-logo" src="Homepage_files/kuaishou-logo.png" alt="Kuaishou logo" width="2048" height="379" loading="lazy">
             </span>
           </div>
           <div class="timeline-details">
@@ -796,7 +606,7 @@
         <div class="timeline-item">
           <div class="time"><span class="date-part">Sep. 2022</span> – <span class="date-part">Jun. 2027</span></div>
           <div class="logo-box">
-            <img class="timeline-logo school-seal" src="https://baiyimeng.github.io/Homepage_files/ustc-seal.svg" alt="USTC seal" width="454" height="454" loading="lazy">
+            <img class="timeline-logo school-seal" src="Homepage_files/ustc-seal.svg" alt="USTC seal" width="454" height="454" loading="lazy">
           </div>
           <div class="timeline-details">
             <span class="item-title">Ph.D. Student, University of Science and Technology of China</span>
@@ -806,7 +616,7 @@
         <div class="timeline-item">
           <div class="time"><span class="date-part">Sep. 2018</span> – <span class="date-part">Jun. 2022</span></div>
           <div class="logo-box">
-            <img class="timeline-logo school-seal" src="https://baiyimeng.github.io/Homepage_files/bjtu-seal.svg" alt="BJTU seal" width="337" height="328" loading="lazy">
+            <img class="timeline-logo school-seal" src="Homepage_files/bjtu-seal.svg" alt="BJTU seal" width="337" height="328" loading="lazy">
           </div>
           <div class="timeline-details">
             <span class="item-title">B.S., Beijing Jiaotong University</span>
@@ -1084,188 +894,32 @@
         </li>
       </ul>
     </section>
-
-    <footer>
-      <span>&copy; 2026 Yimeng Bai &middot; Last updated: December 2026</span>
-      <span><a href="https://esawebb.org/images/FS-Tau/">Background: FS Tau</a> &middot; NASA, ESA, CSA, STScI. Image processing: A. Pagan (STScI)</span>
-      <a href="#top">Back to top &uarr;</a>
-    </footer>
   </main>
 
+  <footer>
+    <span>&copy; 2026 Yimeng Bai <time datetime="2026-12">Last updated: December 2026</time></span>
+    <span><a href="https://esawebb.org/images/FS-Tau/">Background: FS Tau</a> &middot; NASA, ESA, CSA, STScI. Image processing: A. Pagan (STScI)</span>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
+
+  <div class="copy-hint" id="copyHint" role="status"></div>
   <script>
-    // Click-to-copy email
-    (function () {
-      const hint = document.getElementById('copyHint');
-      let timer = null;
-
-      document.querySelectorAll('.copy-email').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const email = btn.getAttribute('data-email');
-          if (!navigator.clipboard) return;
-          navigator.clipboard.writeText(email).then(function () {
-            hint.textContent = 'Copied ' + email;
-            clearTimeout(timer);
-            timer = setTimeout(function () { hint.textContent = ''; }, 2000);
-          });
-        });
+    const hint = document.getElementById('copyHint');
+    let timer;
+    document.querySelectorAll('.copy-email').forEach(button => {
+      button.addEventListener('click', async () => {
+        const email = button.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          hint.textContent = 'Email copied';
+        } catch {
+          // Allow manual selection when clipboard access is unavailable.
+          hint.textContent = email;
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => { hint.textContent = ''; }, 4000);
       });
-    })();
-
-    // Subtle card spotlight tracking
-    (function () {
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) return;
-
-      document.querySelectorAll('.hero, section').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-        });
-      });
-    })();
-
-    // Subtle ambient twinkling stars + rare distant shooting star
-    (function () {
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const canvas = document.getElementById('cosmic-fx');
-      if (reduced || !canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      const colors = [
-        [255, 255, 255],
-        [233, 213, 255],
-        [191, 219, 254],
-        [245, 208, 254]
-      ];
-
-      let width = 0;
-      let height = 0;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let stars = [];
-      let meteor = null;
-      let nextMeteorAt = performance.now() + 5000 + Math.random() * 5000;
-      let rafId = null;
-
-      function initStars() {
-        stars = [];
-        const count = Math.min(46, Math.max(26, Math.floor((width * height) / 34000)));
-        for (let i = 0; i < count; i++) {
-          const c = colors[i % colors.length];
-          stars.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 1.2 + 0.5,
-            color: c,
-            phase: Math.random() * Math.PI * 2,
-            speed: 0.0007 + Math.random() * 0.0011,
-            minAlpha: 0.12 + Math.random() * 0.14,
-            maxAlpha: 0.55 + Math.random() * 0.35,
-            sparkle: i < 4
-          });
-        }
-      }
-
-      function resize() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        initStars();
-      }
-
-      function spawnMeteor(now) {
-        const startX = width * (0.15 + Math.random() * 0.7);
-        const startY = height * (0.05 + Math.random() * 0.3);
-        const angle = (Math.PI / 6) + Math.random() * (Math.PI / 10);
-        const speed = 7 + Math.random() * 3;
-        meteor = {
-          x: startX,
-          y: startY,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          len: 75 + Math.random() * 45,
-          born: now,
-          life: 850
-        };
-        nextMeteorAt = now + 10000 + Math.random() * 7000;
-      }
-
-      function drawSparkle(x, y, size, color, alpha) {
-        ctx.save();
-        ctx.strokeStyle = 'rgba(' + color[0] + ',' + color[1] + ',' + color[2] + ',' + (alpha * 0.75) + ')';
-        ctx.lineWidth = 0.8;
-        ctx.beginPath();
-        ctx.moveTo(x - size, y);
-        ctx.lineTo(x + size, y);
-        ctx.moveTo(x, y - size);
-        ctx.lineTo(x, y + size);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      function render(now) {
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          const t = 0.5 + 0.5 * Math.sin(now * s.speed + s.phase);
-          const alpha = s.minAlpha + (s.maxAlpha - s.minAlpha) * t;
-
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + s.color[0] + ',' + s.color[1] + ',' + s.color[2] + ',' + alpha + ')';
-          ctx.fill();
-
-          if (s.sparkle && t > 0.45) {
-            drawSparkle(s.x, s.y, 4 + t * 4, s.color, alpha);
-          }
-        }
-
-        if (!meteor && now >= nextMeteorAt) {
-          spawnMeteor(now);
-        }
-
-        if (meteor) {
-          const progress = (now - meteor.born) / meteor.life;
-          if (progress >= 1) {
-            meteor = null;
-          } else {
-            meteor.x += meteor.vx;
-            meteor.y += meteor.vy;
-            const alpha = Math.sin(progress * Math.PI) * 0.42;
-            const tailX = meteor.x - meteor.vx * (meteor.len / 10);
-            const tailY = meteor.y - meteor.vy * (meteor.len / 10);
-            const grad = ctx.createLinearGradient(meteor.x, meteor.y, tailX, tailY);
-            grad.addColorStop(0, 'rgba(245, 232, 255, ' + alpha + ')');
-            grad.addColorStop(1, 'rgba(165, 200, 255, 0)');
-            ctx.beginPath();
-            ctx.moveTo(meteor.x, meteor.y);
-            ctx.lineTo(tailX, tailY);
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = 1.2;
-            ctx.stroke();
-          }
-        }
-
-        rafId = requestAnimationFrame(render);
-      }
-
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden && rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        } else if (!document.hidden && !rafId) {
-          rafId = requestAnimationFrame(render);
-        }
-      });
-
-      window.addEventListener('resize', resize);
-      resize();
-      rafId = requestAnimationFrame(render);
-    })();
+    });
   </script>
 </body>
 </html>
