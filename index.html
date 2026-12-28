@@ -162,7 +162,7 @@
       color: var(--heading);
     }
 
-    .bio a, .small a, .news-list a { white-space: nowrap; }
+    .bio a, .small a { white-space: nowrap; }
 
     @media (min-width: 980px) {
       .research { display: block; }
@@ -249,7 +249,7 @@
       background: var(--line);
     }
 
-    .news-list, .service-list {
+    .service-list {
       display: grid;
       gap: 10px;
       margin: 0;
@@ -257,7 +257,7 @@
       list-style: none;
     }
 
-    .news-list li, .service-list li, .timeline-item {
+    .service-list li, .timeline-item {
       display: grid;
       grid-template-columns: 112px minmax(0, 1fr);
       column-gap: 18px;
@@ -445,9 +445,8 @@
       .profile-links { font-size: clamp(12px, 3.6vw, 14px); justify-content: space-between; gap: 4px; }
       .profile-link span { display: none; }
       .jump { margin: 0; }
-      .news-list, .service-list { gap: 16px; }
-      .news-list li, .service-list li { grid-template-columns: 1fr; gap: 2px; }
-      .news-list li { text-wrap: pretty; }
+      .service-list { gap: 16px; }
+      .service-list li { grid-template-columns: 1fr; gap: 2px; }
       .section-head { margin-bottom: 16px; }
       .paper-title { font-size: 16px; }
       .paper + .paper { margin-top: 22px; }
@@ -541,30 +540,6 @@
   </header>
 
   <main class="content">
-
-    <section id="news">
-      <div class="section-head">
-        <h2>News</h2>
-      </div>
-      <ul class="news-list">
-        <li>
-          <span class="date">17 Dec 2026</span>
-          <span><a href="#paper-swe-clar">SWE-Clar</a>, our benchmark for requirement clarification and greenfield software delivery, was accepted at <a href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener">ICLR 2027</a> (approximately 24% acceptance rate).</span>
-        </li>
-        <li>
-          <span class="date">8 Aug 2026</span>
-          <span><a href="#paper-merge">MERGE</a>, our paper on item indexing, was accepted at <a href="https://cikm2026.diag.uniroma1.it/" target="_blank" rel="noopener">CIKM 2026</a>.</span>
-        </li>
-        <li>
-          <span class="date">16 May 2026</span>
-          <span><a href="#paper-inturec">IntuRec</a>, our paper on latent reasoning, was accepted at <a href="https://kdd2026.kdd.org/" target="_blank" rel="noopener">KDD 2026</a>.</span>
-        </li>
-        <li>
-          <span class="date">3 Apr 2026</span>
-          <span><a href="#paper-bloger">BLOGER</a>, our paper on item tokenization, was accepted at <a href="https://sigir2026.org/en-AU/" target="_blank" rel="noopener">SIGIR 2026</a>.</span>
-        </li>
-      </ul>
-    </section>
 
     <section id="experience">
       <div class="section-head">
